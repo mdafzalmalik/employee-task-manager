@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Tasks</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <%- include('partials/sidebar', { activePage: 'tasks' }) %>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
+            </header>
+            
+            <div class="content-area">
+                <%- include('partials/flash') %>
+                
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Task Management</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Track progress and manage employee assignments.</p>
+                    </div>
+                    <a href="/tasks/new" class="btn btn-primary">+ Assign New Task</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task Details</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if(tasks.length === 0) { %>
+                                <tr>
+                                    <td colspan="4" class="text-center" style="color: var(--text-muted); padding: 3rem;">No tasks found.</td>
+                                </tr>
+                            <% } %>
+                            <% for(let i=0; i < tasks.length; i++){ %>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 500;"><%= tasks[i].title %></div>
+                                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;"><%= tasks[i].description %></div>
+                                    </td>
+                                    <td>
+                                        <% if(tasks[i].assignedTo) { %>
+                                            <div style="font-weight: 500;"><%= tasks[i].assignedTo.username %></div>
+                                        <% } else { %>
+                                            <span style="color: var(--text-muted); font-style: italic;">Unassigned</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if(tasks[i].status === 'Pending') { %>
+                                            <span class="badge badge-pending">Pending</span>
+                                        <% } else if(tasks[i].status === 'In Progress') { %>
+                                            <span class="badge badge-inprogress">In Progress</span>
+                                        <% } else { %>
+                                            <span class="badge badge-completed">Completed</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <form method="post" action="/tasks/<%= tasks[i]._id %>/status?_method=PATCH" class="d-inline">
+                                            <select name="status" onchange="this.form.submit()" class="form-control" style="padding: 0.3rem 0.5rem; width: auto; display: inline-block;">
+                                                <option value="Pending" <%= tasks[i].status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                                                <option value="In Progress" <%= tasks[i].status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+                                                <option value="Completed" <%= tasks[i].status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                                            </select>
+                                        </form>
+                                        <form method="post" action="/tasks/<%= tasks[i]._id %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this task?');" style="margin-left: 0.5rem;">
+                                            <button class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

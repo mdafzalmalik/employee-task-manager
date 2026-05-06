@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Edit Employee</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <%- include('partials/sidebar', { activePage: 'users' }) %>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
+            </header>
+            
+            <div class="content-area">
+                <%- include('partials/flash') %>
+                
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Edit Employee Profile</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Updating details for <strong><%= user.email %></strong></p>
+                    </div>
+                </div>
+
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <form method="post" action="/users/<%= user._id %>?_method=PATCH">
+                        <div class="form-group">
+                            <label for="uname" class="form-label">Full Name</label>
+                            <input type="text" name="username" class="form-control" value="<%= user.username %>" id="uname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role" class="form-label">System Role</label>
+                            <% if (currentUser === user._id) { %>
+                                <input type="hidden" name="role" value="<%= user.role %>">
+                                <select id="role" class="form-control" disabled>
+                                    <option value="User" <%= user.role === 'User' ? 'selected' : '' %>>User</option>
+                                    <option value="Admin" <%= user.role === 'Admin' ? 'selected' : '' %>>Admin</option>
+                                </select>
+                                <small style="color: var(--text-muted); display: block; margin-top: 0.5rem;">You cannot change your own role.</small>
+                            <% } else { %>
+                                <select name="role" id="role" class="form-control">
+                                    <option value="User" <%= user.role === 'User' ? 'selected' : '' %>>User</option>
+                                    <option value="Admin" <%= user.role === 'Admin' ? 'selected' : '' %>>Admin</option>
+                                </select>
+                            <% } %>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+                            <a href="/users" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

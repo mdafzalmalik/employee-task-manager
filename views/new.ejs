@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Add Employee</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <%- include('partials/sidebar', { activePage: 'users' }) %>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
+            </header>
+            
+            <div class="content-area">
+                <%- include('partials/flash') %>
+                
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Add New Employee</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Create a new account for an employee.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <form method="post" action="/newuser?_method=PUT">
+                        <div class="form-group">
+                            <label for="uname" class="form-label">Full Name</label>
+                            <input type="text" name="username" class="form-control" placeholder="Jane Doe" id="uname" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="jane@company.com" id="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pass" class="form-label">Temporary Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="••••••••" id="pass" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role" class="form-label">System Role</label>
+                            <select name="role" id="role" class="form-control">
+                                <option value="User">User</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Create Account</button>
+                            <a href="/users" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

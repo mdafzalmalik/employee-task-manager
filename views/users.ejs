@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Directory</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <%- include('partials/sidebar', { activePage: 'users' }) %>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
+            </header>
+            
+            <div class="content-area">
+                <%- include('partials/flash') %>
+                
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Employee Directory</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Manage all users and their roles within the system.</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <form method="get" action="/users" style="display: flex; gap: 0.5rem;">
+                            <input type="text" name="search" class="form-control" placeholder="Search employees..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+                            <button type="submit" class="btn btn-primary">Search</button>
+                            <% if(typeof search !== 'undefined' && search !== '') { %>
+                                <a href="/users" class="btn btn-danger">Clear</a>
+                            <% } %>
+                        </form>
+                        <a href="/newuser" class="btn btn-primary">+ Add Employee</a>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if(allUser.length === 0) { %>
+                                <tr>
+                                    <td colspan="4" class="text-center" style="color: var(--text-muted); padding: 3rem;">No employees found.</td>
+                                </tr>
+                            <% } %>
+                            <% for(let i=0; i < allUser.length; i++){ %>
+                                <tr>
+                                    <td style="font-weight: 500;"><%= allUser[i].username %></td>
+                                    <td style="color: var(--text-muted);"><%= allUser[i].email %></td>
+                                    <td>
+                                        <% if(allUser[i].role === 'Admin') { %>
+                                            <span class="badge badge-admin"><%= allUser[i].role %></span>
+                                        <% } else { %>
+                                            <span class="badge badge-user"><%= allUser[i].role %></span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <form method="get" action="/users/<%= allUser[i]._id %>/edit" class="d-inline">
+                                            <button class="btn btn-outline btn-sm">Edit</button>
+                                        </form>
+                                        <% if(allUser[i]._id !== currentUser) { %>
+                                            <form method="post" action="/users/<%= allUser[i]._id %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                <button class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        <% } else { %>
+                                            <button class="btn btn-outline btn-sm" style="opacity: 0.5; cursor: not-allowed;" title="You cannot delete your own active account">Delete</button>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

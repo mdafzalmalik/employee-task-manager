@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Assign Task</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <%- include('partials/sidebar', { activePage: 'tasks' }) %>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
+            </header>
+            
+            <div class="content-area">
+                <%- include('partials/flash') %>
+                
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Assign New Task</h1>
+                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Create a new task and assign it to an employee.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <form method="post" action="/tasks">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Task Title</label>
+                            <input type="text" name="title" class="form-control" placeholder="e.g. Q3 Financial Report" id="title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description" class="form-label">Description (Optional)</label>
+                            <textarea name="description" class="form-control" placeholder="Provide details about this task..." id="description" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignedTo" class="form-label">Assign To</label>
+                            <select name="assignedTo" id="assignedTo" class="form-control" required>
+                                <option value="">-- Select an Employee --</option>
+                                <% for(let i=0; i < users.length; i++) { %>
+                                    <option value="<%= users[i]._id %>"><%= users[i].username %> (<%= users[i].email %>)</option>
+                                <% } %>
+                            </select>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">Create Task</button>
+                            <a href="/tasks" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
