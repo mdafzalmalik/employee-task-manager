@@ -1,0 +1,61 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg taskflow-navbar sticky-top">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <div class="brand-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="brand-text">TaskFlow</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars text-primary"></i>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item">
+                    <a href="/" class="nav-link-pill <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/tasks" class="nav-link-pill <%= typeof activePage !== 'undefined' && activePage === 'tasks' ? 'active' : '' %>">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Tasks</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/users" class="nav-link-pill <%= typeof activePage !== 'undefined' && activePage === 'users' ? 'active' : '' %>">
+                        <i class="fa-regular fa-id-badge"></i>
+                        <span>Directory</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Right Side: Date + Logout -->
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted small d-none d-lg-block">
+                    <i class="fa-solid fa-calendar-day text-primary me-1"></i>
+                    <span id="nav-date"></span>
+                </span>
+                <a href="/logout" class="btn btn-logout rounded-pill px-3 py-2">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const navDateEl = document.getElementById('nav-date');
+    if (navDateEl) {
+        const opts = { month: 'short', day: 'numeric', year: 'numeric' };
+        navDateEl.textContent = new Date().toLocaleDateString('en-US', opts);
+    }
+</script>

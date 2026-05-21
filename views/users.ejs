@@ -4,83 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow | Directory</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <%- include('partials/sidebar', { activePage: 'users' }) %>
-        
-        <main class="main-content">
-            <header class="top-header">
-                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
-            </header>
-            
-            <div class="content-area">
-                <%- include('partials/flash') %>
-                
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Employee Directory</h1>
-                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Manage all users and their roles within the system.</p>
-                    </div>
-                    <div style="display: flex; gap: 1rem;">
-                        <form method="get" action="/users" style="display: flex; gap: 0.5rem;">
-                            <input type="text" name="search" class="form-control" placeholder="Search employees..." value="<%= typeof search !== 'undefined' ? search : '' %>">
-                            <button type="submit" class="btn btn-primary">Search</button>
-                            <% if(typeof search !== 'undefined' && search !== '') { %>
-                                <a href="/users" class="btn btn-danger">Clear</a>
-                            <% } %>
-                        </form>
-                        <a href="/newuser" class="btn btn-primary">+ Add Employee</a>
-                    </div>
-                </div>
 
-                <div class="table-container">
-                    <table>
-                        <thead>
+    <%- include('partials/navbar', { activePage: 'users' }) %>
+
+    <div class="container main-container animate-slide-up">
+        <%- include('partials/flash') %>
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+            <div>
+                <h1 class="fw-bold mb-1">Employee Directory</h1>
+                <p class="text-muted mb-0">Manage all users and their roles within the system.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <form method="get" action="/users" class="d-flex gap-2">
+                    <input type="text" name="search" class="form-control rounded-pill" placeholder="Search employees..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+                    <button type="submit" class="btn btn-outline-primary rounded-pill px-4">Search</button>
+                    <% if(typeof search !== 'undefined' && search !== '') { %>
+                        <a href="/users" class="btn btn-outline-danger rounded-pill px-3">Clear</a>
+                    <% } %>
+                </form>
+                <a href="/newuser" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    <i class="fa-solid fa-plus me-2"></i> Add Employee
+                </a>
+            </div>
+        </div>
+
+        <div class="card p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Name</th>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Email</th>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Role</th>
+                            <th class="border-0 px-4 py-3 text-end text-uppercase font-monospace text-muted small">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        <% if(allUser.length === 0) { %>
                             <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Actions</th>
+                                <td colspan="4" class="text-center py-5 text-muted">No employees found.</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <% if(allUser.length === 0) { %>
-                                <tr>
-                                    <td colspan="4" class="text-center" style="color: var(--text-muted); padding: 3rem;">No employees found.</td>
-                                </tr>
-                            <% } %>
-                            <% for(let i=0; i < allUser.length; i++){ %>
-                                <tr>
-                                    <td style="font-weight: 500;"><%= allUser[i].username %></td>
-                                    <td style="color: var(--text-muted);"><%= allUser[i].email %></td>
-                                    <td>
-                                        <% if(allUser[i].role === 'Admin') { %>
-                                            <span class="badge badge-admin"><%= allUser[i].role %></span>
-                                        <% } else { %>
-                                            <span class="badge badge-user"><%= allUser[i].role %></span>
-                                        <% } %>
-                                    </td>
-                                    <td>
-                                        <form method="get" action="/users/<%= allUser[i]._id %>/edit" class="d-inline">
-                                            <button class="btn btn-outline btn-sm">Edit</button>
+                        <% } %>
+                        <% for(let i=0; i < allUser.length; i++){ %>
+                            <tr>
+                                <td class="px-4 py-3 fw-bold text-dark border-bottom">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+                                            <%= allUser[i].username.charAt(0).toUpperCase() %>
+                                        </div>
+                                        <%= allUser[i].username %>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-muted border-bottom"><%= allUser[i].email %></td>
+                                <td class="px-4 py-3 border-bottom">
+                                    <% if(allUser[i].role === 'Admin') { %>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 shadow-sm"><i class="fa-solid fa-shield-halved me-1"></i> <%= allUser[i].role %></span>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3 py-2 shadow-sm"><i class="fa-regular fa-user me-1"></i> <%= allUser[i].role %></span>
+                                    <% } %>
+                                </td>
+                                <td class="px-4 py-3 text-end border-bottom">
+                                    <% if(allUser[i].role !== 'Admin') { %>
+                                        <form method="get" action="/users/<%= allUser[i]._id %>/edit" class="d-inline-block me-2">
+                                            <button class="btn btn-light rounded-pill btn-sm px-3 border shadow-sm"><i class="fa-regular fa-pen-to-square me-1"></i> Edit</button>
                                         </form>
                                         <% if(allUser[i]._id !== currentUser) { %>
-                                            <form method="post" action="/users/<%= allUser[i]._id %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                                                <button class="btn btn-danger btn-sm">Delete</button>
+                                            <form method="post" action="/users/<%= allUser[i]._id %>?_method=DELETE" class="d-inline-block" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                <button class="btn btn-outline-danger rounded-pill btn-sm px-3"><i class="fa-solid fa-trash me-1"></i> Delete</button>
                                             </form>
                                         <% } else { %>
-                                            <button class="btn btn-outline btn-sm" style="opacity: 0.5; cursor: not-allowed;" title="You cannot delete your own active account">Delete</button>
+                                            <button class="btn btn-outline-secondary rounded-pill btn-sm px-3" disabled title="You cannot delete your own active account"><i class="fa-solid fa-trash me-1"></i> Delete</button>
                                         <% } %>
-                                    </td>
-                                </tr>
-                            <% } %>
-                        </tbody>
-                    </table>
-                </div>
+                                    <% } else { %>
+                                        <span class="text-muted small fst-italic">Protected</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
             </div>
-        </main>
+        </div>
     </div>
+
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

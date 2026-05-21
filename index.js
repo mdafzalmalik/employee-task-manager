@@ -103,7 +103,7 @@ app.get('/logout', (req, res) => {
 
 app.get('/', isLoggedIn, async (req, res) => {
     try {
-        const count = await User.countDocuments();
+        const count = await User.countDocuments({ _id: { $ne: req.session.userId } });
         const taskCount = await Task.countDocuments();
         const pendingCount = await Task.countDocuments({ status: 'Pending' });
         const completedCount = await Task.countDocuments({ status: 'Completed' });
@@ -136,7 +136,7 @@ app.get("/users/:id/edit", isLoggedIn, async (req, res) => {
     let { id } = req.params;
     try {
         const user = await User.findById(id);
-        res.render("edit.ejs", { user });
+        res.render("editUser.ejs", { user });
     } catch (err) {
         console.log(err);
         res.send("Some error in DB");
@@ -161,7 +161,7 @@ app.patch("/users/:id", isLoggedIn, async (req, res) => {
 });
 
 app.get("/newuser", isLoggedIn, (req, res) => {
-    res.render("new.ejs");
+    res.render("newUser.ejs");
 });
 
 

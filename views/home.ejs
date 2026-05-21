@@ -4,133 +4,155 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow | Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="app-layout">
-        <%- include('partials/sidebar', { activePage: 'dashboard' }) %>
+
+    <%- include('partials/navbar', { activePage: 'dashboard' }) %>
+
+    <div class="container main-container animate-slide-up">
+        <%- include('partials/flash') %>
         
-        <main class="main-content">
-            <header class="top-header">
-                <div style="font-weight: 600; color: var(--color-1);">
-                    <i class="fa-solid fa-calendar-day" style="margin-right: 0.5rem; color: var(--color-2);"></i>
-                    <span id="current-date"></span>
-                </div>
-            </header>
-            
-            <div class="content-area">
-                <%- include('partials/flash') %>
-                
-                <div class="page-header" style="margin-bottom: 2rem;">
-                    <div>
-                        <h1 class="page-title">Dashboard Overview</h1>
-                        <p style="color: var(--text-muted); margin-top: 0.4rem; font-size: 1.05rem;">Here is a summary of your organization's performance.</p>
-                    </div>
-                    <a href="/tasks/new" class="btn btn-primary"><i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> New Task</a>
-                </div>
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-bold mb-1">Dashboard Overview</h1>
+                <p class="text-muted mb-0">Here is a summary of your organization's performance.</p>
+            </div>
+            <a href="/tasks/new" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i> New Task
+            </a>
+        </div>
 
-                <!-- 4 Stat Cards Row -->
-                <div class="dashboard-grid">
-                    <div class="card stat-card">
-                        <div class="stat-title"><i class="fa-solid fa-users" style="margin-right: 0.5rem;"></i> Total Employees</div>
-                        <div class="stat-value"><%= count %></div>
+        <!-- 4 Stat Cards Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 p-4">
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="fa-solid fa-users"></i>
                     </div>
-                    <div class="card stat-card">
-                        <div class="stat-title"><i class="fa-solid fa-list-check" style="margin-right: 0.5rem;"></i> Total Tasks</div>
-                        <div class="stat-value"><%= taskCount %></div>
-                    </div>
-                    <div class="card stat-card">
-                        <div class="stat-title" style="color: var(--warning);"><i class="fa-regular fa-clock" style="margin-right: 0.5rem;"></i> Pending</div>
-                        <div class="stat-value" style="color: var(--warning);"><%= pendingCount %></div>
-                    </div>
-                    <div class="card stat-card">
-                        <div class="stat-title" style="color: var(--success);"><i class="fa-solid fa-check-double" style="margin-right: 0.5rem;"></i> Completed</div>
-                        <div class="stat-value" style="color: var(--success);"><%= completedCount %></div>
-                    </div>
+                    <div class="text-muted fw-medium mb-1">Total Employees</div>
+                    <div class="stat-value"><%= count %></div>
                 </div>
-
-                <!-- 2-Column Split: Chart on Left, Recent Tasks on Right -->
-                <div class="dashboard-split">
-                    <!-- Left: Chart -->
-                    <div class="card" style="display: flex; flex-direction: column;">
-                        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem; color: var(--color-1);"><i class="fa-solid fa-chart-pie" style="margin-right: 0.5rem; color: var(--color-2);"></i> Task Distribution</h3>
-                        <div class="chart-container" style="flex-grow: 1; padding: 0;">
-                            <% if (taskCount === 0) { %>
-                                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted);">
-                                    <i class="fa-solid fa-chart-simple fa-3x" style="margin-bottom: 1rem; opacity: 0.3;"></i>
-                                    <p>No tasks data available.</p>
-                                </div>
-                            <% } else { %>
-                                <canvas id="taskChart"></canvas>
-                            <% } %>
-                        </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 p-4">
+                    <div class="stat-icon bg-info bg-opacity-10 text-info">
+                        <i class="fa-solid fa-list-check"></i>
                     </div>
+                    <div class="text-muted fw-medium mb-1">Total Tasks</div>
+                    <div class="stat-value"><%= taskCount %></div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 p-4">
+                    <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="text-muted fw-medium mb-1">Pending</div>
+                    <div class="stat-value"><%= pendingCount %></div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 p-4">
+                    <div class="stat-icon bg-success bg-opacity-10 text-success">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="text-muted fw-medium mb-1">Completed</div>
+                    <div class="stat-value"><%= completedCount %></div>
+                </div>
+            </div>
+        </div>
 
-                    <!-- Right: Recent Tasks Table -->
-                    <div class="card">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                            <h3 style="font-size: 1.2rem; color: var(--color-1);"><i class="fa-solid fa-bolt" style="margin-right: 0.5rem; color: var(--warning);"></i> Recent Tasks</h3>
-                            <a href="/tasks" class="btn btn-outline btn-sm">View All</a>
-                        </div>
-                        
-                        <div style="overflow-x: auto;">
-                            <table style="width: 100%; min-width: 400px;">
-                                <thead>
-                                    <tr>
-                                        <th style="background: transparent; border-bottom: 2px solid rgba(154, 140, 152, 0.2); padding: 0.8rem 1rem;">Task</th>
-                                        <th style="background: transparent; border-bottom: 2px solid rgba(154, 140, 152, 0.2); padding: 0.8rem 1rem;">Assigned To</th>
-                                        <th style="background: transparent; border-bottom: 2px solid rgba(154, 140, 152, 0.2); padding: 0.8rem 1rem; text-align: right;">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% if(recentTasks.length === 0) { %>
-                                        <tr>
-                                            <td colspan="3" class="text-center" style="padding: 2rem; color: var(--text-muted);">No recent activity.</td>
-                                        </tr>
-                                    <% } %>
-                                    <% recentTasks.forEach(task => { %>
-                                        <tr>
-                                            <td style="padding: 1rem; font-weight: 600; color: var(--color-1); border-bottom: 1px solid rgba(154, 140, 152, 0.1);">
-                                                <%= task.title %>
-                                            </td>
-                                            <td style="padding: 1rem; color: var(--text-muted); border-bottom: 1px solid rgba(154, 140, 152, 0.1);">
-                                                <% if(task.assignedTo) { %>
-                                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--color-4); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold;">
-                                                            <%= task.assignedTo.username.charAt(0).toUpperCase() %>
-                                                        </div>
-                                                        <%= task.assignedTo.username %>
-                                                    </div>
-                                                <% } else { %>
-                                                    <span style="font-style: italic;">Unassigned</span>
-                                                <% } %>
-                                            </td>
-                                            <td style="padding: 1rem; text-align: right; border-bottom: 1px solid rgba(154, 140, 152, 0.1);">
-                                                <% if(task.status === 'Pending') { %>
-                                                    <span class="badge badge-pending">Pending</span>
-                                                <% } else if(task.status === 'In Progress') { %>
-                                                    <span class="badge badge-inprogress">In Progress</span>
-                                                <% } else { %>
-                                                    <span class="badge badge-completed">Completed</span>
-                                                <% } %>
-                                            </td>
-                                        </tr>
-                                    <% }) %>
-                                </tbody>
-                            </table>
-                        </div>
+        <!-- 2-Column Split: Chart on Left, Recent Tasks on Right -->
+        <div class="row g-4">
+            <!-- Left: Chart -->
+            <div class="col-lg-4">
+                <div class="card h-100 p-4">
+                    <h5 class="fw-bold mb-4 d-flex align-items-center">
+                        <i class="fa-solid fa-chart-pie text-primary me-2"></i> Task Distribution
+                    </h5>
+                    <div class="chart-container w-100" style="height: 300px;">
+                        <% if (taskCount === 0) { %>
+                            <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                                <i class="fa-solid fa-chart-simple fa-3x mb-3 opacity-25"></i>
+                                <p>No tasks data available.</p>
+                            </div>
+                        <% } else { %>
+                            <canvas id="taskChart"></canvas>
+                        <% } %>
                     </div>
                 </div>
             </div>
-        </main>
+
+            <!-- Right: Recent Tasks Table -->
+            <div class="col-lg-8">
+                <div class="card h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0 d-flex align-items-center">
+                            <i class="fa-solid fa-bolt text-warning me-2"></i> Recent Tasks
+                        </h5>
+                        <a href="/tasks" class="btn btn-light rounded-pill btn-sm fw-medium px-3 border shadow-sm">View All</a>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0 rounded-start py-3 text-uppercase font-monospace text-muted small">Task</th>
+                                    <th class="border-0 py-3 text-uppercase font-monospace text-muted small">Assigned To</th>
+                                    <th class="border-0 rounded-end py-3 text-end text-uppercase font-monospace text-muted small">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="border-top-0">
+                                <% if(recentTasks.length === 0) { %>
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5 text-muted">No recent activity.</td>
+                                    </tr>
+                                <% } %>
+                                <% recentTasks.forEach(task => { %>
+                                    <tr>
+                                        <td class="py-3 fw-semibold border-bottom">
+                                            <%= task.title %>
+                                        </td>
+                                        <td class="py-3 text-muted border-bottom">
+                                            <% if(task.assignedTo) { %>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px;">
+                                                        <%= task.assignedTo.username.charAt(0).toUpperCase() %>
+                                                    </div>
+                                                    <%= task.assignedTo.username %>
+                                                </div>
+                                            <% } else { %>
+                                                <span class="fst-italic">Unassigned</span>
+                                            <% } %>
+                                        </td>
+                                        <td class="py-3 text-end border-bottom">
+                                            <% if(task.status === 'Pending') { %>
+                                                <span class="badge bg-warning text-dark rounded-pill px-3 py-2 shadow-sm">Pending</span>
+                                            <% } else if(task.status === 'In Progress') { %>
+                                                <span class="badge bg-info text-dark rounded-pill px-3 py-2 shadow-sm">In Progress</span>
+                                            <% } else { %>
+                                                <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm">Completed</span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Set current date in top header
-        const dateElement = document.getElementById('current-date');
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        dateElement.textContent = new Date().toLocaleDateString('en-US', options);
 
         // Render Chart.js if data exists
         const pending = <%= pendingCount %>;
@@ -146,7 +168,7 @@
                     labels: ['Pending', 'In Progress', 'Completed'],
                     datasets: [{
                         data: [pending, inProgress, completed],
-                        backgroundColor: ['#f59e0b', '#4f46e5', '#10b981'],
+                        backgroundColor: ['#ffc107', '#0dcaf0', '#198754'],
                         borderWidth: 0,
                         hoverOffset: 6
                     }]
@@ -162,7 +184,7 @@
                                 padding: 20,
                                 usePointStyle: true,
                                 font: {
-                                    family: "'Inter', sans-serif",
+                                    family: "'Outfit', sans-serif",
                                     size: 13
                                 }
                             }

@@ -4,85 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow | Tasks</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="app-layout">
-        <%- include('partials/sidebar', { activePage: 'tasks' }) %>
-        
-        <main class="main-content">
-            <header class="top-header">
-                <div style="font-weight: 500; color: var(--text-muted);">Admin Portal</div>
-            </header>
-            
-            <div class="content-area">
-                <%- include('partials/flash') %>
-                
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Task Management</h1>
-                        <p style="color: var(--text-muted); margin-top: 0.25rem;">Track progress and manage employee assignments.</p>
-                    </div>
-                    <a href="/tasks/new" class="btn btn-primary">+ Assign New Task</a>
-                </div>
 
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Task Details</th>
-                                <th>Assigned To</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <% if(tasks.length === 0) { %>
-                                <tr>
-                                    <td colspan="4" class="text-center" style="color: var(--text-muted); padding: 3rem;">No tasks found.</td>
-                                </tr>
-                            <% } %>
-                            <% for(let i=0; i < tasks.length; i++){ %>
-                                <tr>
-                                    <td>
-                                        <div style="font-weight: 500;"><%= tasks[i].title %></div>
-                                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;"><%= tasks[i].description %></div>
-                                    </td>
-                                    <td>
-                                        <% if(tasks[i].assignedTo) { %>
-                                            <div style="font-weight: 500;"><%= tasks[i].assignedTo.username %></div>
-                                        <% } else { %>
-                                            <span style="color: var(--text-muted); font-style: italic;">Unassigned</span>
-                                        <% } %>
-                                    </td>
-                                    <td>
-                                        <% if(tasks[i].status === 'Pending') { %>
-                                            <span class="badge badge-pending">Pending</span>
-                                        <% } else if(tasks[i].status === 'In Progress') { %>
-                                            <span class="badge badge-inprogress">In Progress</span>
-                                        <% } else { %>
-                                            <span class="badge badge-completed">Completed</span>
-                                        <% } %>
-                                    </td>
-                                    <td>
-                                        <form method="post" action="/tasks/<%= tasks[i]._id %>/status?_method=PATCH" class="d-inline">
-                                            <select name="status" onchange="this.form.submit()" class="form-control" style="padding: 0.3rem 0.5rem; width: auto; display: inline-block;">
-                                                <option value="Pending" <%= tasks[i].status === 'Pending' ? 'selected' : '' %>>Pending</option>
-                                                <option value="In Progress" <%= tasks[i].status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
-                                                <option value="Completed" <%= tasks[i].status === 'Completed' ? 'selected' : '' %>>Completed</option>
-                                            </select>
-                                        </form>
-                                        <form method="post" action="/tasks/<%= tasks[i]._id %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this task?');" style="margin-left: 0.5rem;">
-                                            <button class="btn btn-danger btn-sm">Delete</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            <% } %>
-                        </tbody>
-                    </table>
-                </div>
+    <%- include('partials/navbar', { activePage: 'tasks' }) %>
+
+    <div class="container main-container animate-slide-up">
+        <%- include('partials/flash') %>
+        
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-bold mb-1">Task Management</h1>
+                <p class="text-muted mb-0">Track progress and manage employee assignments.</p>
             </div>
-        </main>
+            <a href="/tasks/new" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i> Assign New Task
+            </a>
+        </div>
+
+        <div class="card p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Task Details</th>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Assigned To</th>
+                            <th class="border-0 px-4 py-3 text-uppercase font-monospace text-muted small">Status</th>
+                            <th class="border-0 px-4 py-3 text-end text-uppercase font-monospace text-muted small">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        <% if(tasks.length === 0) { %>
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">No tasks found.</td>
+                            </tr>
+                        <% } %>
+                        <% for(let i=0; i < tasks.length; i++){ %>
+                            <tr>
+                                <td class="px-4 py-3 border-bottom">
+                                    <div class="fw-bold text-dark"><%= tasks[i].title %></div>
+                                    <div class="text-muted small mt-1"><%= tasks[i].description %></div>
+                                </td>
+                                <td class="px-4 py-3 border-bottom">
+                                    <% if(tasks[i].assignedTo) { %>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px;">
+                                                <%= tasks[i].assignedTo.username.charAt(0).toUpperCase() %>
+                                            </div>
+                                            <span class="fw-medium"><%= tasks[i].assignedTo.username %></span>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="text-muted fst-italic">Unassigned</span>
+                                    <% } %>
+                                </td>
+                                <td class="px-4 py-3 border-bottom">
+                                    <% if(tasks[i].status === 'Pending') { %>
+                                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 shadow-sm">Pending</span>
+                                    <% } else if(tasks[i].status === 'In Progress') { %>
+                                        <span class="badge bg-info text-dark rounded-pill px-3 py-2 shadow-sm">In Progress</span>
+                                    <% } else { %>
+                                        <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm">Completed</span>
+                                    <% } %>
+                                </td>
+                                <td class="px-4 py-3 text-end border-bottom">
+                                    <form method="post" action="/tasks/<%= tasks[i]._id %>/status?_method=PATCH" class="d-inline-block me-2">
+                                        <select name="status" onchange="this.form.submit()" class="form-select form-select-sm rounded-pill shadow-sm d-inline-block w-auto">
+                                            <option value="Pending" <%= tasks[i].status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                                            <option value="In Progress" <%= tasks[i].status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+                                            <option value="Completed" <%= tasks[i].status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                                        </select>
+                                    </form>
+                                    <form method="post" action="/tasks/<%= tasks[i]._id %>?_method=DELETE" class="d-inline-block" onsubmit="return confirm('Are you sure you want to delete this task?');">
+                                        <button class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-trash me-1"></i> Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
+
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
